@@ -13,6 +13,15 @@
 
 SwiftBar/xbar menu-bar plugin to control Android emulators — boot, cold boot, wipe (with confirmation), and kill — plus an `avdaction.py` helper. Stdlib only.
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/AVDManager.git
+cd AVDManager
+```
+
 ## Usage
 
 ```bash
@@ -23,6 +32,10 @@ python3 avdaction.py --about
 ## Requirements
 
 - Android SDK emulator
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 

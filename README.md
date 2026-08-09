@@ -13,6 +13,13 @@
 
 SwiftBar/xbar menu-bar plugin to control Android emulators — boot, cold boot, wipe (with confirmation), and kill — plus an `avdaction.py` helper. Stdlib only.
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="AVDManager screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.

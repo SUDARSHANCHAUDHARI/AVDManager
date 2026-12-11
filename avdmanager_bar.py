@@ -6,6 +6,7 @@
 # <xbar.dependencies>python3</xbar.dependencies>
 """AVDManager — SwiftBar/xbar plugin. Lists AVDs; actions call avdaction.py. [UNVERIFIED]"""
 import os
+import re
 import sys
 import subprocess
 from pathlib import Path
@@ -14,12 +15,14 @@ HELPER = os.path.join(os.path.dirname(os.path.realpath(__file__)), "avdaction.py
 PY = sys.executable or "/usr/bin/python3"
 SDK = Path(os.environ.get("ANDROID_HOME", Path.home() / "Library" / "Android" / "sdk"))
 EMU = SDK / "emulator" / "emulator"
+# avdmanager's allowed AVD name charset; anything else could inject SwiftBar params (| shell=...).
+AVD_NAME = re.compile(r"[A-Za-z0-9._-]+")
 
 
 def avds():
     try:
         out = subprocess.run([str(EMU), "-list-avds"], capture_output=True, text=True, timeout=15).stdout
-        return [l.strip() for l in out.splitlines() if l.strip()]
+        return [l.strip() for l in out.splitlines() if AVD_NAME.fullmatch(l.strip())]
     except (OSError, subprocess.TimeoutExpired):
         return []
 

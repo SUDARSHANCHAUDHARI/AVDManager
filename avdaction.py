@@ -38,6 +38,32 @@ def confirm(q):
     return r.returncode == 0 and r.stdout.strip() == "Wipe"
 
 
+def adb(*args):
+    r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=15)
+    return r.returncode, r.stdout
+
+
+def kill(avd):
+    """Kill the emulator running `avd` ("-" = the only running emulator). Returns True on success."""
+    try:
+        _, out = adb("devices")
+        serials = [l.split()[0] for l in out.splitlines() if l.startswith("emulator-")]
+        if avd != "-":
+            # `emu avd name` prints the AVD name, then "OK"
+            serials = [s for s in serials if adb("-s", s, "emu", "avd", "name")[1].split("\n")[0].strip() == avd]
+        if not serials:
+            notify(f"No running emulator for {avd}" if avd != "-" else "No running emulator"); return False
+        if len(serials) > 1:
+            notify("More than one emulator running — kill one by name"); return False
+        code, _ = adb("-s", serials[0], "emu", "kill")
+    except (OSError, subprocess.TimeoutExpired) as e:
+        notify(f"adb failed: {e}"); return False
+    if code != 0:
+        notify(f"Could not kill {serials[0]}"); return False
+    notify(f"Killed {avd if avd != '-' else serials[0]}")
+    return True
+
+
 def main():
     if len(sys.argv) >= 2 and sys.argv[1] == "--about":
         print(ABOUT); return
@@ -58,8 +84,8 @@ def main():
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         notify(f"Wiping {avd}…")
     elif action == "kill":
-        subprocess.run(["adb", "emu", "kill"], check=False)
-        notify("Emulator killed")
+        if not kill(avd):
+            sys.exit(1)
     else:
         print(f"unknown action: {action}"); sys.exit(2)
 

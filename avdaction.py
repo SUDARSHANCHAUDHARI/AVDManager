@@ -72,6 +72,11 @@ def main():
     action, avd = sys.argv[1], sys.argv[2]
     if action != "kill" and not AVD_NAME.fullmatch(avd):
         print(f"invalid AVD name: {avd!r}"); sys.exit(2)
+    # menu bar runs with no terminal, so a Popen FileNotFoundError would be invisible
+    if action in ("boot", "coldboot", "wipe") and not EMU.exists():
+        msg = f"Emulator not found at {EMU}. Set ANDROID_HOME."
+        print(msg, file=sys.stderr); notify(msg)
+        sys.exit(1)
     if action in ("boot", "coldboot"):
         args = [str(EMU), "-avd", avd] + (["-no-snapshot-load"] if action == "coldboot" else [])
         subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

@@ -55,5 +55,36 @@ class KillTest(unittest.TestCase):
         self.assertIn("Could not kill", msg)
 
 
+class MissingEmulatorTest(unittest.TestCase):
+    def main_with(self, action, emu_exists):
+        emu = mock.Mock(exists=lambda: emu_exists, __str__=lambda s: "/sdk/emulator/emulator")
+        with mock.patch.object(avdaction, "EMU", emu), \
+                mock.patch.object(avdaction.sys, "argv", ["avdaction.py", action, "Pixel_7"]), \
+                mock.patch.object(avdaction, "notify") as n, \
+                mock.patch.object(avdaction, "confirm", return_value=True) as c, \
+                mock.patch.object(avdaction.subprocess, "Popen") as p, \
+                mock.patch.object(avdaction.sys, "stderr"):
+            try:
+                avdaction.main()
+                code = 0
+            except SystemExit as e:
+                code = e.code
+        return code, n, c, p
+
+    def test_missing_emulator_notifies_and_exits(self):
+        for action in ("boot", "coldboot", "wipe"):
+            code, n, c, p = self.main_with(action, False)
+            self.assertEqual(code, 1, action)
+            self.assertIn("Emulator not found", n.call_args[0][0])
+            c.assert_not_called()  # wipe must not ask before failing
+            p.assert_not_called()
+
+    def test_boot_runs_emulator_when_present(self):
+        code, n, _, p = self.main_with("boot", True)
+        self.assertEqual(code, 0)
+        self.assertEqual(p.call_args[0][0], ["/sdk/emulator/emulator", "-avd", "Pixel_7"])
+        self.assertEqual(n.call_args[0][0], "Booting Pixel_7…")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ Usage:
   python3 avdaction.py --about
 """
 import os
+import re
 import sys
 import subprocess
 from pathlib import Path
@@ -17,16 +18,23 @@ SDK = Path(os.environ.get("ANDROID_HOME", Path.home() / "Library" / "Android" / 
 EMU = SDK / "emulator" / "emulator"
 ABOUT = ("\n  AVDManager v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
          "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+# Same charset avdmanager allows for AVD names.
+AVD_NAME = re.compile(r"[A-Za-z0-9._-]+")
+
+
+def osa(script, arg, **kw):
+    # Text goes in as argv, never spliced into the AppleScript source.
+    return subprocess.run(["osascript", "-e", "on run argv", "-e", script, "-e", "end run", arg], **kw)
 
 
 def notify(msg):
-    subprocess.run(["osascript", "-e", f'display notification "{msg}" with title "AVDManager"'], check=False)
+    osa('display notification (item 1 of argv) with title "AVDManager"', msg, check=False)
 
 
 def confirm(q):
-    s = (f'button returned of (display dialog "{q}" with title "AVDManager" '
+    s = ('return button returned of (display dialog (item 1 of argv) with title "AVDManager" '
          'buttons {"Cancel","Wipe"} default button "Cancel" with icon caution)')
-    r = subprocess.run(["osascript", "-e", s], capture_output=True, text=True)
+    r = osa(s, q, capture_output=True, text=True)
     return r.returncode == 0 and r.stdout.strip() == "Wipe"
 
 
@@ -36,6 +44,8 @@ def main():
     if len(sys.argv) < 3:
         print("usage: avdaction.py boot|coldboot|kill|wipe <AVD_NAME>"); sys.exit(2)
     action, avd = sys.argv[1], sys.argv[2]
+    if action != "kill" and not AVD_NAME.fullmatch(avd):
+        print(f"invalid AVD name: {avd!r}"); sys.exit(2)
     if action in ("boot", "coldboot"):
         args = [str(EMU), "-avd", avd] + (["-no-snapshot-load"] if action == "coldboot" else [])
         subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

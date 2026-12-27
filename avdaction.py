@@ -16,6 +16,7 @@ from pathlib import Path
 
 SDK = Path(os.environ.get("ANDROID_HOME", Path.home() / "Library" / "Android" / "sdk"))
 EMU = SDK / "emulator" / "emulator"
+ADB = SDK / "platform-tools" / "adb"
 ABOUT = ("\n  AVDManager v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
          "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 # Same charset avdmanager allows for AVD names.
@@ -39,7 +40,8 @@ def confirm(q):
 
 
 def adb(*args):
-    r = subprocess.run(["adb", *args], capture_output=True, text=True, timeout=15)
+    # a menu bar app does not get the terminal PATH, so use the SDK copy when it is there
+    r = subprocess.run([str(ADB) if ADB.exists() else "adb", *args], capture_output=True, text=True, timeout=15)
     return r.returncode, r.stdout
 
 

@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
-> ⚠️ **v1.0 — written but not yet verified on-device.** Test on your machine before relying on it.
+> **Note:** the scripts are tested on macOS, but not yet inside SwiftBar itself.
 
 SwiftBar/xbar menu-bar plugin to control Android emulators — boot, cold boot, wipe (with confirmation), and kill — plus an `avdaction.py` helper. Stdlib only.
 
@@ -43,7 +43,7 @@ python3 avdaction.py --about
 
 ## Tools catalog
 
-Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
+Part of the [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 

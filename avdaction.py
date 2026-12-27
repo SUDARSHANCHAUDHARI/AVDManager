@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-avdaction.py — AVDManager action helper (SudarshanTechLabs)   [UNVERIFIED — test on your Mac]
+avdaction.py — AVDManager action helper (SudarshanTechLabs)
 
 Runs one Android emulator action. Wipe asks for confirmation. Stdlib only.
 
@@ -17,7 +17,7 @@ from pathlib import Path
 SDK = Path(os.environ.get("ANDROID_HOME", Path.home() / "Library" / "Android" / "sdk"))
 EMU = SDK / "emulator" / "emulator"
 ABOUT = ("\n  AVDManager v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 # Same charset avdmanager allows for AVD names.
 AVD_NAME = re.compile(r"[A-Za-z0-9._-]+")
 

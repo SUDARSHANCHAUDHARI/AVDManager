@@ -4,7 +4,7 @@
 # <xbar.author>Sudarshan</xbar.author>
 # <xbar.desc>Menu-bar Android emulator control: boot / cold boot / wipe / kill.</xbar.desc>
 # <xbar.dependencies>python3</xbar.dependencies>
-"""AVDManager — SwiftBar/xbar plugin. Lists AVDs; actions call avdaction.py. [UNVERIFIED]"""
+"""AVDManager — SwiftBar/xbar plugin. Lists AVDs; actions call avdaction.py."""
 import os
 import re
 import sys
@@ -47,6 +47,6 @@ print("About AVDManager")
 print("-- Version: 1.0")
 print("-- Author: Sudarshan Chaudhari")
 print("-- Company: SudarshanTechLabs")
-print("-- © 2026 SudarshanTechLabs. All rights reserved.")
+print("-- © 2026 SudarshanTechLabs. MIT License.")
 print("-- sunny.sudarshan@gmail.com | href=mailto:sunny.sudarshan@gmail.com")
 print("Refresh | refresh=true")
